@@ -1,0 +1,45 @@
+:root { font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif; color: #23332d; background: #f6f7f3; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1160px; margin: 0 auto; padding: 64px 32px 26px; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2.4px; color: #668171; }
+h1 { font-size: clamp(48px, 7vw, 78px); line-height: 1; letter-spacing: -4px; margin: 24px 0; }
+h1 span { color: #498468; }
+.intro p { color: #69766d; line-height: 1.8; font-size: 16px; }
+.controls { margin: 32px 0; padding: 20px 24px; border: 1px solid #dce3d8; border-radius: 14px; background: #fff; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.controls label { font-size: 14px; font-weight: 600; }
+input { width: 300px; max-width: 100%; border: 1px solid #bbcdbf; border-radius: 7px; padding: 11px 13px; font: inherit; }
+.controls p { flex-basis: 100%; margin: 0; color: #7a837c; font-size: 12px; }
+.examples { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.example { padding: 28px; background: #fff; border: 1px solid #dce3d8; border-radius: 18px; min-width: 0; }
+.card-heading { display: flex; justify-content: space-between; align-items: center; }
+.number { font: 16px monospace; color: #789182; }
+.tag { background: #edf4ef; color: #527a62; font-size: 10px; padding: 6px 9px; border-radius: 5px; letter-spacing: 1px; }
+.html-example .tag { background: #f1edf7; color: #79618f; }
+h2 { font-size: 24px; letter-spacing: -.5px; margin: 23px 0 8px; }
+.description { font-size: 13px; color: #778079; margin: 0 0 24px; }
+.preview { width: 100%; overflow: hidden; border-radius: 12px; }
+#svg-preview { display: block; width: 100%; height: auto; }
+.html-artwork { position: relative; overflow: hidden; aspect-ratio: 2; background: #f1edf7; color: #49375c; border-radius: 12px; }
+.html-artwork::before { content: ""; position: absolute; width: 29%; aspect-ratio: 1; background: #e1d5ef; border-radius: 50%; top: -10%; right: -3%; }
+.html-artwork::after { content: ""; position: absolute; width: 21%; aspect-ratio: 1; background: #e9e1f2; border-radius: 50%; bottom: -13%; left: 0; }
+.artwork-content { position: relative; z-index: 1; padding: 6.25%; }
+.artwork-kicker { font-size: clamp(8px, .85vw, 12px); color: #806895; letter-spacing: 2px; }
+.artwork-message { margin-top: 11%; font-size: clamp(18px, 2.5vw, 32px); line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
+.artwork-caption { color: #806895; font-size: clamp(7px, .95vw, 13px); margin-top: 5%; }
+.artwork-footer { margin-top: 10%; padding-top: 5%; display: flex; justify-content: space-between; border-top: 1px solid #d1c2df; font-size: clamp(7px, .7vw, 10px); color: #806895; }
+.pipeline { font-size: 11px; color: #758177; min-height: 32px; margin: 20px 0 8px; line-height: 1.8; }
+.pipeline b { color: #aab4aa; margin: 0 3px; }
+button { width: 100%; padding: 14px 16px; display: flex; justify-content: space-between; border: 0; border-radius: 8px; background: #27563f; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.html-example button { background: #68517f; }
+button:hover { filter: brightness(1.13); }
+button:disabled { cursor: wait; opacity: .55; }
+:focus-visible { outline: 3px solid #d19d48; outline-offset: 3px; }
+.status { font-size: 12px; color: #6d7c70; line-height: 1.8; margin: 14px 0 0; min-height: 22px; overflow-wrap: anywhere; }
+.status.error { color: #b13f35; }
+.timings { margin: 8px 0 0; padding-left: 18px; font-size: 11px; color: #7e887f; line-height: 1.9; font-variant-numeric: tabular-nums; }
+.timings:empty { display: none; }
+.note { margin-top: 25px; padding: 18px 22px; background: #ecefe7; border-radius: 10px; color: #6c786b; font-size: 12px; line-height: 1.9; }
+.note strong { color: #455d49; }
+footer { margin: 30px 0 0; color: #8a9488; font-size: 11px; text-align: center; letter-spacing: .7px; }
+@media (max-width: 760px) { main { padding: 36px 18px 24px; } .examples { grid-template-columns: 1fr; } .example { padding: 22px; } h1 { letter-spacing: -2px; } .artwork-message { font-size: clamp(18px, 5vw, 32px); } .artwork-kicker { font-size: 10px; } .artwork-caption { font-size: 11px; } .artwork-footer { font-size: 8px; } }

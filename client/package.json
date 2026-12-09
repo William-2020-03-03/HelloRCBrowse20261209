@@ -1,0 +1,15 @@
+{
+  "name": "hello-rcbrowse-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two small browser-side PDF export examples: SVG and HTML.",
+  "scripts": {
+    "start": "node dev-server.mjs",
+    "check": "node --check dev-server.mjs && node --check src/main.js && node --check src/pdf-export.js"
+  },
+  "dependencies": {
+    "html2canvas": "1.4.1",
+    "jspdf": "3.0.4"
+  }
+}

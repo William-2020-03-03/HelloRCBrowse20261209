@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hello PDF · RC Browse Lab</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/src/styles.css">
+    <script defer src="/vendor/html2canvas.js"></script>
+    <script defer src="/vendor/jspdf.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <span class="eyebrow">RC BROWSE / LEARNING LAB 01</span>
+        <h1>
+          Hello, PDF
+          <span>.</span>
+        </h1>
+        <p>
+          同一句 Hello World，两条导出路径。
+          <br>
+          从浏览器里的内容，到一份可以下载的 PDF。
+        </p>
+      </header>
+      <section class="controls" aria-label="示例设置">
+        <label for="message">试着修改导出内容</label>
+        <input id="message" maxlength="40" value="Hello World!" autocomplete="off">
+        <p>支持中文，例如「你好，世界！」。预览与导出共用这段文字。</p>
+      </section>
+      <div class="examples">
+        <article class="example svg-example">
+          <div class="card-heading">
+            <span class="number">01</span>
+            <span class="tag">SVG SOURCE</span>
+          </div>
+          <h2>从 SVG 出发</h2>
+          <p class="description">浏览器直接绘制 SVG，跳过 html2canvas。</p>
+          <div class="preview">
+            <svg id="svg-preview" xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-label="SVG Hello World 预览">
+              <rect width="640" height="320" rx="20" fill="#edf4f1"/>
+              <circle cx="564" cy="65" r="93" fill="#d2e6db"/>
+              <circle cx="66" cy="293" r="67" fill="#dfebe5"/>
+              <text x="40" y="57" fill="#4b7462" font-family="Arial, sans-serif" font-size="13" letter-spacing="3">HELLO FROM SVG</text>
+              <text id="svg-message" x="40" y="154" fill="#173f30" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="36" font-weight="700">Hello World!</text>
+              <text x="40" y="194" fill="#4b7462" font-family="Arial, sans-serif" font-size="16">Shapes + text, drawn by the browser.</text>
+              <path d="M40 248 H600" stroke="#b4cebf"/>
+              <text x="40" y="282" fill="#4b7462" font-family="Arial, sans-serif" font-size="12">RC BROWSE LAB</text>
+              <text x="600" y="282" text-anchor="end" fill="#4b7462" font-family="Arial, sans-serif" font-size="12">01 / SVG</text>
+            </svg>
+          </div>
+          <p class="pipeline">
+            SVG
+            <b>→</b>
+            Image
+            <b>→</b>
+            Canvas
+            <b>→</b>
+            PNG
+            <b>→</b>
+            PDF
+          </p>
+          <button id="export-svg" type="button">
+            导出 SVG PDF
+            <span aria-hidden="true">↗</span>
+          </button>
+          <p id="svg-status" class="status" role="status" aria-live="polite">等待导出</p>
+          <ol id="svg-timings" class="timings" aria-label="SVG 导出阶段耗时"></ol>
+        </article>
+        <article class="example html-example">
+          <div class="card-heading">
+            <span class="number">02</span>
+            <span class="tag">HTML SOURCE</span>
+          </div>
+          <h2>从 HTML 出发</h2>
+          <p class="description">html2canvas 读取 DOM 和样式，重绘成像素。</p>
+          <div class="preview">
+            <div id="html-preview" class="html-artwork">
+              <div class="artwork-content">
+                <div class="artwork-kicker">HELLO FROM HTML</div>
+                <div id="html-message" class="artwork-message">Hello World!</div>
+                <div class="artwork-caption">Elements + CSS, rendered by html2canvas.</div>
+                <div class="artwork-footer">
+                  <span>RC BROWSE LAB</span>
+                  <span>02 / HTML</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="pipeline">
+            HTML
+            <b>→</b>
+            html2canvas
+            <b>→</b>
+            Canvas
+            <b>→</b>
+            PNG
+            <b>→</b>
+            PDF
+          </p>
+          <button id="export-html" type="button">
+            导出 HTML PDF
+            <span aria-hidden="true">↗</span>
+          </button>
+          <p id="html-status" class="status" role="status" aria-live="polite">等待导出</p>
+          <ol id="html-timings" class="timings" aria-label="HTML 导出阶段耗时"></ol>
+        </article>
+      </div>
+      <aside class="note">
+        <strong>两条路径，最终都是 PNG。</strong>
+        SVG 在这份示例中也会栅格化，PDF 内的预览文字不可选中复制。下方耗时为本机单次执行结果，包含下载触发，不包含文件写入磁盘时间；不等同于严格的性能基准。
+      </aside>
+      <footer>100% 浏览器端生成 · html2canvas + jsPDF · 无业务后端</footer>
+    </main>
+  </body>
+</html>
