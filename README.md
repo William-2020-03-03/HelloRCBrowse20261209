@@ -10,7 +10,7 @@ HelloRCBrowse20261209/
 │   ├── dev-server.mjs      仅供前端开发的静态文件服务器
 │   ├── package.json
 │   └── README.md           PDF 导出原理和测试说明
-├── doc/                    架构图 PNG 和可编辑 SVG 图源
+├── doc/                    架构图 PNG
 ├── 简历项目经历.txt         真实项目 PDF 导出经历，中英文参考
 └── server/                 后续后端项目的预留位置，暂未创建
 ```
@@ -32,6 +32,6 @@ PDF 导出全部在浏览器执行，包含 SVG 和 html2canvas 两条路径。�
 
 ![PDF 导出示例架构](doc/architecture.png)
 
-[查看 PNG](doc/architecture.png) · [查看可编辑 SVG](doc/architecture.svg) · [简历项目经历](简历项目经历.txt)
+[查看 PNG](doc/architecture.png) · [简历项目经历](简历项目经历.txt)
 
 本图描述当前 Hello World 示例：`dev-server.mjs` 仅提供静态文件，两个 PDF 均由浏览器生成。两条路径最终都将内容栅格化为 PNG，再嵌入 PDF，不保留 SVG 矢量。图中没有业务后端和数据库。
