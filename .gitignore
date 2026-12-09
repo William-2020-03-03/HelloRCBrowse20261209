@@ -1,3 +1,8 @@
 node_modules/
 .npm-cache/
 *.log
+**/bin/
+**/obj/
+server/.nuget-cache/
+server/.dotnet-home/
+**/appsettings.Local.json

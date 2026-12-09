@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:5309
+
+### 1. Check the database connection
+GET {{baseUrl}}/health
+
+### 2. Initialize once (safe to repeat; does not reset existing versions)
+POST {{baseUrl}}/api/demo/initialize
+
+### 3. Read the current versions before editing
+GET {{baseUrl}}/api/obligations
+
+### 4. Optimistic batch edit. Replace expectedVersion with the actual values from GET.
+### Send the same request twice: first 200, second 409. Both rows roll back on any conflict.
+POST {{baseUrl}}/api/obligations/batch/optimistic
+Content-Type: application/json
+
+{
+  "items": [{ "id": 1, "expectedVersion": 1 }, { "id": 2, "expectedVersion": 1 }],
+  "status": 2,
+  "user": "Alice"
+}
+
+### 5. Control experiment: expectedVersion is deliberately ignored here
+POST {{baseUrl}}/api/obligations/batch/overwrite
+Content-Type: application/json
+
+{
+  "items": [{ "id": 1, "expectedVersion": 1 }],
+  "status": 3,
+  "user": "Bob"
+}
+
+### 6. Pessimistic edit: acquire locks, log acquisition, hold 8 seconds, update, commit
+### While this request is running, send request 7 in another window.
+POST {{baseUrl}}/api/obligations/batch/pessimistic
+Content-Type: application/json
+
+{
+  "ids": [1, 2],
+  "status": 2,
+  "user": "Alice",
+  "holdSeconds": 8,
+  "nowait": false
+}
+
+### 7. Immediate row-lock conflict -> 409 / sqlState 55P03 (while Alice holds row 1)
+### Without a competing lock this succeeds. Use the two-session SQL experiment for deterministic testing.
+POST {{baseUrl}}/api/obligations/batch/pessimistic
+Content-Type: application/json
+
+{
+  "ids": [1],
+  "status": 3,
+  "user": "Bob",
+  "holdSeconds": 0,
+  "nowait": true
+}
+
+### 8. Audit log: only committed changes should appear
+GET {{baseUrl}}/api/obligations/history
