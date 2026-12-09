@@ -1,0 +1,21 @@
+简历项目经历 | Résumé Project Experience
+
+中文
+RC Browse｜监管合规平台 Dashboard PDF 导出
+项目简介  面向监管合规业务，为 Obligations / Alerts Dashboard 提供浏览器端 PDF 报表导出能力。
+架构      真实项目采用 Angular 微前端。导出在浏览器中完成：SVG 图表经 Image 绘制到 Canvas，HTML 内容通过 html2canvas 渲染到 Canvas，再编码为 PNG，由 jsPDF 完成报表排版和分页。
+技术栈    Angular、TypeScript、RxJS、SVG、Canvas、html2canvas、jsPDF。
+个人职责  负责将 HTML、SVG 和图表导出为 PDF。
+
+English
+RC Browse | Dashboard PDF Export for Regulatory Compliance
+Overview      Browser-side PDF reporting for Obligations and Alerts dashboards in a regulatory compliance platform.
+Architecture  The production application uses Angular micro-frontends. SVG charts are drawn through Image onto Canvas, while HTML is rendered with html2canvas. Both paths produce PNG images that jsPDF lays out and paginates.
+Tech stack    Angular, TypeScript, RxJS, SVG, Canvas, html2canvas, jsPDF.
+Contribution  Exported HTML, SVG, and charts to PDF.
+
+本仓库说明
+本文件总结真实 RC Browse 项目中的个人贡献；本仓库 client 仅为两条核心导出路径的 Hello World 学习示例，采用原生 JavaScript，并非完整 Angular 生产系统。
+Demo 已包含：SVG 与 HTML 两条导出路径、可编辑文案、中文图片渲染、分阶段计时及导出期间的交互禁用。
+Demo 未包含：生产项目的完整图表体系、导出快照重试、筛选文字渲染分流、批量编辑、Dapper、PostgreSQL 或数据库锁。
+未填写未经测量的性能提升比例或业务指标；主导范围、上线情况和量化收益可结合实际经历补充。
