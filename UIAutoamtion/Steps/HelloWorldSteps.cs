@@ -30,6 +30,9 @@ public sealed class HelloWorldSteps
     public void ThenTheMessageShouldBe(string expected)
     {
         var actual = _session.Page.GetMessageText();
-        Assert.That(actual, Is.EqualTo(expected), "页面文字应与 Feature 中声明的预期文字一致。");
+        Assert.That(
+            actual,
+            Is.EqualTo(expected),
+            "页面文字应与 Feature 中声明的预期文字一致。");
     }
 }

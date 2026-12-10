@@ -22,7 +22,10 @@ public sealed class BrowserHooks
     public void StartBrowser()
     {
         var browser = (Environment.GetEnvironmentVariable("UI_BROWSER") ?? "edge").ToLowerInvariant();
-        var headless = !string.Equals(Environment.GetEnvironmentVariable("UI_HEADLESS"), "false", StringComparison.OrdinalIgnoreCase);
+        var headless = !string.Equals(
+            Environment.GetEnvironmentVariable("UI_HEADLESS"),
+            "false",
+            StringComparison.OrdinalIgnoreCase);
 
         // Keep Selenium Manager's driver cache inside the test workspace.
         if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SE_CACHE_PATH")))
@@ -60,7 +63,10 @@ public sealed class BrowserHooks
         }
 
         _session.Driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(15);
-        var pagePath = Path.Combine(TestContext.CurrentContext.TestDirectory, "TestPage", "index.html");
+        var pagePath = Path.Combine(
+            TestContext.CurrentContext.TestDirectory,
+            "TestPage",
+            "index.html");
         _session.Page = new HelloWorldPage(_session.Driver, new Uri(pagePath).AbsoluteUri);
     }
 

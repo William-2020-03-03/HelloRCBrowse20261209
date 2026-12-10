@@ -17,7 +17,9 @@ public sealed class HelloWorldPage
         _url = url;
         _wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
         _wait.PollingInterval = TimeSpan.FromMilliseconds(100);
-        _wait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
+        _wait.IgnoreExceptionTypes(
+            typeof(NoSuchElementException),
+            typeof(StaleElementReferenceException));
     }
 
     public void Open()
@@ -28,7 +30,13 @@ public sealed class HelloWorldPage
     public void WaitUntilReady()
     {
         // Document ready does not guarantee that asynchronously rendered content is visible.
-        _wait.Until(driver => ((IJavaScriptExecutor)driver).ExecuteScript("return document.readyState")?.ToString() == "complete");
+        _wait.Until(driver =>
+        {
+            return ((IJavaScriptExecutor)driver)
+                .ExecuteScript("return document.readyState")
+                ?.ToString() == "complete";
+        });
+
         _wait.Until(driver =>
         {
             var element = driver.FindElement(_message);
