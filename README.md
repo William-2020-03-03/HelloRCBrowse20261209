@@ -12,7 +12,8 @@ HelloRCBrowse20261209/
 │   └── README.md           PDF 导出原理和测试说明
 ├── doc/                    架构图 PNG
 ├── 简历项目经历.txt         真实项目 PDF 导出经历，中英文参考
-└── server/                 Dapper + Npgsql + PostgreSQL 批量编辑与锁实验
+├── server/                 Dapper + Npgsql + PostgreSQL 批量编辑与锁实验
+└── UIAutoamtion/            SpecFlow + Selenium + Page Object 入门示例
 ```
 
 ## 启动前端
@@ -44,7 +45,19 @@ API 默认 http://localhost:5309 。已安装 PostgreSQL 时可以跳过 Docker�
 
 [后端启动、乐观锁/悲观锁测试说明](server/README.md) · [HTTP 请求](server/requests.http) · [API 测试脚本](server/test-api.ps1)
 
-## 架构图
+## UI 自动化示例
+
+独立打开本地 Hello World 页面，等待内容显示并比较文字，无需启动前后端服务。
+
+```powershell
+cd C:\APACLexisPlus\RCBrowse.RCCustomisation\HelloRCBrowse20261209\UIAutoamtion
+dotnet restore
+dotnet test
+```
+
+[UI 自动化结构、运行及失败实验说明](UIAutoamtion/README.md)
+
+## PDF 架构图
 
 ![PDF 导出示例架构](doc/architecture.png)
 

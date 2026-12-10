@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hello World UI Automation</title>
+    <style>
+      body { margin: 0; padding: 64px; background: #f4f7f4; color: #234235; font-family: Arial, sans-serif; }
+      main { max-width: 640px; margin: 0 auto; padding: 40px; background: white; border: 1px solid #d8e4da; border-radius: 16px; }
+      h1 { font-size: 40px; }
+      p { color: #68796f; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>SpecFlow → Steps → Page Object → Selenium</p>
+      <h1 id="hello-message" hidden></h1>
+      <p id="loading-message">Loading the message…</p>
+    </main>
+    <script>
+      // Delay the demo content so the test must wait for visibility, not just document.readyState.
+      window.addEventListener('load', () => {
+        window.setTimeout(() => {
+          const message = document.querySelector('#hello-message');
+          message.textContent = 'Hello World';
+          message.hidden = false;
+          document.querySelector('#loading-message').hidden = true;
+        }, 600);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+TestResults/
+.selenium-cache/
+.nuget-cache/
+**/*.feature.cs
