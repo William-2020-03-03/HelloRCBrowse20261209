@@ -32,6 +32,20 @@ Architecture  SpecFlow (BDD) → C# Steps → Page Objects → Selenium WebDrive
 Tech stack    C#, .NET Framework, SpecFlow, Selenium WebDriver, SpecRun.
 Contribution  Developed UI automation cases for Obligations and Alerts dashboards and charts, covering data validation, filter interactions, and navigation.
 
+中文
+RC Browse｜管理数据批量编辑 API
+项目简介  为 Obligations / Alerts 提供管理数据批量编辑能力。
+架构      REST API → Service → Dapper / Npgsql → PostgreSQL，配合 Redis 编辑锁。
+技术栈    C#、ASP.NET Core、Dapper、Npgsql、PostgreSQL、Redis。
+个人职责  开发管理数据批量编辑 API，结合 Redis 批量编辑锁、时间戳并发校验及 PostgreSQL 批量写入事务，处理编辑冲突并保证主数据与历史记录写入的一致性。
+
+English
+RC Browse | Management Data Batch Editing APIs
+Overview      Batch editing of management data for Obligations and Alerts.
+Architecture  REST API → Service → Dapper / Npgsql → PostgreSQL, with Redis edit locks.
+Tech stack    C#, ASP.NET Core, Dapper, Npgsql, PostgreSQL, Redis.
+Contribution  Developed batch editing APIs with Redis batch edit locks, timestamp-based concurrency checks, and PostgreSQL batch-write transactions to handle editing conflicts and keep data and history writes consistent.
+
 本仓库说明
 本文件总结真实 RC Browse 项目中的个人贡献；本仓库 client 仅为两条核心导出路径的 Hello World 学习示例，采用原生 JavaScript，并非完整 Angular 生产系统。
 Demo 已包含：SVG 与 HTML 两条导出路径、可编辑文案、中文图片渲染、分阶段计时及导出期间的交互禁用。
