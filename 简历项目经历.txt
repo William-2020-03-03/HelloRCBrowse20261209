@@ -1,5 +1,9 @@
 简历项目经历 | Résumé Project Experience
 
+产品简介 | Product Overview
+中文     RC Browse 是 Lexis+ 的监管合规管理模块，支持合规义务查询、监管变化跟踪、负责人及风险管理，并提供 Dashboard 分析、历史版本查阅和报表导出。
+English  RC Browse is a regulatory compliance module within Lexis+, supporting obligation search, regulatory change tracking, owner and risk management, dashboards, historical versions, and report exports.
+
 中文
 RC Browse｜监管合规平台 Dashboard PDF 导出
 项目简介  面向监管合规业务，为 Obligations / Alerts Dashboard 提供浏览器端 PDF 报表导出能力。
