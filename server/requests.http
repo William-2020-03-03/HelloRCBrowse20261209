@@ -15,7 +15,16 @@ POST {{baseUrl}}/api/obligations/batch/optimistic
 Content-Type: application/json
 
 {
-  "items": [{ "id": 1, "expectedVersion": 1 }, { "id": 2, "expectedVersion": 1 }],
+  "items": [
+    {
+      "id": 1,
+      "expectedVersion": 1
+    },
+    {
+      "id": 2,
+      "expectedVersion": 1
+    }
+  ],
   "status": 2,
   "user": "Alice"
 }
@@ -25,7 +34,12 @@ POST {{baseUrl}}/api/obligations/batch/overwrite
 Content-Type: application/json
 
 {
-  "items": [{ "id": 1, "expectedVersion": 1 }],
+  "items": [
+    {
+      "id": 1,
+      "expectedVersion": 1
+    }
+  ],
   "status": 3,
   "user": "Bob"
 }
@@ -36,7 +50,10 @@ POST {{baseUrl}}/api/obligations/batch/pessimistic
 Content-Type: application/json
 
 {
-  "ids": [1, 2],
+  "ids": [
+    1,
+    2
+  ],
   "status": 2,
   "user": "Alice",
   "holdSeconds": 8,
@@ -49,7 +66,9 @@ POST {{baseUrl}}/api/obligations/batch/pessimistic
 Content-Type: application/json
 
 {
-  "ids": [1],
+  "ids": [
+    1
+  ],
   "status": 3,
   "user": "Bob",
   "holdSeconds": 0,

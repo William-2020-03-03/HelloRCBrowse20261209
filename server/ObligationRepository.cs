@@ -38,7 +38,13 @@ public sealed class ObligationRepository(NpgsqlDataSource dataSource, ILogger<Ob
     public async Task<BatchResult> UpdateBatchAsync(BatchEditRequest request, bool optimistic, CancellationToken ct)
     {
         var items = request.Items!.OrderBy(item => item.Id).ToArray();
-        var parameters = new { Ids = items.Select(item => item.Id).ToArray(), Versions = items.Select(item => item.ExpectedVersion).ToArray(), request.Status, User = request.User!.Trim() };
+        var parameters = new
+        {
+            Ids = items.Select(item => item.Id).ToArray(),
+            Versions = items.Select(item => item.ExpectedVersion).ToArray(),
+            request.Status,
+            User = request.User!.Trim()
+        };
         await using var connection = await dataSource.OpenConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted, ct);
         await SetLockTimeoutAsync(connection, transaction, ct);
@@ -74,7 +80,11 @@ public sealed class ObligationRepository(NpgsqlDataSource dataSource, ILogger<Ob
         await SetLockTimeoutAsync(connection, transaction, ct);
         var nowait = request.Nowait ? "NOWAIT" : "";
         var lockSql = $"SELECT {Columns} FROM hello_rcbrowse.obligation WHERE id = ANY(@Ids::bigint[]) ORDER BY id FOR UPDATE {nowait}";
-        var lockedRows = (await connection.QueryAsync<Obligation>(new CommandDefinition(lockSql, new { Ids = ids }, transaction, cancellationToken: ct))).AsList();
+        var lockParameters = new
+        {
+            Ids = ids
+        };
+        var lockedRows = (await connection.QueryAsync<Obligation>(new CommandDefinition(lockSql, lockParameters, transaction, cancellationToken: ct))).AsList();
         if (lockedRows.Count != ids.Length)
         {
             await transaction.RollbackAsync(ct);
@@ -82,9 +92,19 @@ public sealed class ObligationRepository(NpgsqlDataSource dataSource, ILogger<Ob
         }
         logger.LogInformation("User {User} acquired row locks for IDs {Ids}; holding for {Seconds}s", request.User, string.Join(',', ids), request.HoldSeconds);
         // Learning-only pause: it occurs after row locks are acquired and is bounded to 10 seconds.
-        if (request.HoldSeconds > 0) await Task.Delay(TimeSpan.FromSeconds(request.HoldSeconds), ct);
+        if (request.HoldSeconds > 0)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(request.HoldSeconds), ct);
+        }
+
         var updateSql = $"UPDATE hello_rcbrowse.obligation SET compliance_status = @Status, version = version + 1, updated_at = now(), updated_by = @User WHERE id = ANY(@Ids::bigint[]) RETURNING {Columns}";
-        var rows = (await connection.QueryAsync<Obligation>(new CommandDefinition(updateSql, new { Ids = ids, request.Status, User = request.User!.Trim() }, transaction, cancellationToken: ct))).AsList();
+        var updateParameters = new
+        {
+            Ids = ids,
+            request.Status,
+            User = request.User!.Trim()
+        };
+        var rows = (await connection.QueryAsync<Obligation>(new CommandDefinition(updateSql, updateParameters, transaction, cancellationToken: ct))).AsList();
         await WriteHistoryAsync(connection, transaction, rows, ct);
         await transaction.CommitAsync(ct);
         return new BatchResult(rows.Count, rows.OrderBy(row => row.Id).ToList());
@@ -102,7 +122,13 @@ public sealed class ObligationRepository(NpgsqlDataSource dataSource, ILogger<Ob
             SELECT id, status, version, now(), changed_by
             FROM unnest(@Ids::bigint[], @Statuses::integer[], @Versions::bigint[], @Users::text[]) AS t(id, status, version, changed_by);
             """;
-        var parameters = new { Ids = rows.Select(row => row.Id).ToArray(), Statuses = rows.Select(row => row.Status).ToArray(), Versions = rows.Select(row => row.Version).ToArray(), Users = rows.Select(row => row.UpdatedBy).ToArray() };
+        var parameters = new
+        {
+            Ids = rows.Select(row => row.Id).ToArray(),
+            Statuses = rows.Select(row => row.Status).ToArray(),
+            Versions = rows.Select(row => row.Version).ToArray(),
+            Users = rows.Select(row => row.UpdatedBy).ToArray()
+        };
         return connection.ExecuteAsync(new CommandDefinition(sql, parameters, transaction, cancellationToken: ct));
     }
 }

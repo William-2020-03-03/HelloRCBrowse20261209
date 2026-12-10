@@ -1,6 +1,7 @@
 node_modules/
 .npm-cache/
 *.log
+**/.vs/
 **/bin/
 **/obj/
 server/.nuget-cache/
