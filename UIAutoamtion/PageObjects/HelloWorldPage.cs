@@ -9,7 +9,7 @@ public sealed class HelloWorldPage
     private readonly IWebDriver _driver;
     private readonly string _url;
     private readonly WebDriverWait _wait;
-    private readonly By _message = By.Id("hello-message");
+    private readonly By _message = By.Id("html-message");
 
     public HelloWorldPage(IWebDriver driver, string url)
     {

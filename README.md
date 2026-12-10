@@ -47,7 +47,7 @@ API 默认 http://localhost:5309 。已安装 PostgreSQL 时可以跳过 Docker�
 
 ## UI 自动化示例
 
-独立打开本地 Hello World 页面，等待内容显示并比较文字，无需启动前后端服务。
+先启动 `client`，再由 Selenium 打开 `http://localhost:4309`，等待 HTML 预览中的 `Hello World!` 显示并比较文字。默认显示 Edge，无需配置 runsettings，也不需要 server 或数据库。
 
 ```powershell
 cd C:\APACLexisPlus\RCBrowse.RCCustomisation\HelloRCBrowse20261209\UIAutoamtion

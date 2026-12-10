@@ -14,8 +14,8 @@ public sealed class HelloWorldSteps
         _session = session;
     }
 
-    [Given(@"the local Hello World page is open")]
-    public void GivenTheLocalHelloWorldPageIsOpen()
+    [Given(@"the PDF demo page is open")]
+    public void GivenThePdfDemoPageIsOpen()
     {
         _session.Page.Open();
     }

@@ -1,95 +1,95 @@
 # Hello World UI Automation
 
-一个独立的 SpecFlow + Selenium WebDriver + Page Object 入门示例。测试打开本地 HTML，等待页面就绪及 Hello World 元素可见，再用 NUnit 比较文字。无需启动现有 client、server 或 PostgreSQL。
+用 SpecFlow + Selenium + Page Object 测试现有 PDF 页面：http://localhost:4309 。这个 client 是原生 HTML/JavaScript 页面；UI 测试方式与 Angular 页面相同。
 
-目录名按本次约定保留为 `UIAutoamtion`。
+默认显示 Edge 浏览器，不需要 runsettings。目录名按约定保留为 `UIAutoamtion`。
 
-## 架构图
+## 1. 先启动 client 页面
+
+在终端执行：
+
+```powershell
+cd C:\APACLexisPlus\RCBrowse.RCCustomisation\HelloRCBrowse20261209\client
+npm install
+npm start
+```
+
+如果依赖已安装，可以跳过 npm install。用浏览器确认 http://localhost:4309 正常显示 PDF 示例页面，保持终端运行。
+
+## 2. 用 Visual Studio 运行测试
+
+1. 打开 `UIAutoamtion/HelloWorld.UiTests.csproj`，生成项目。
+2. 如果之前选过 `visible.runsettings`，在“测试 → 配置运行设置”中取消该选择。现在无需选择任何 runsettings。
+3. 打开“测试 → 测试资源管理器”，找到 `DisplayHelloWorldAfterThePageIsReady`。
+4. 右键测试选择“运行”。Selenium 会打开一个新的 Edge 窗口，访问 localhost:4309。
+5. 等待页面加载完成，再等待 HTML 预览区的 `#html-message` 可见且有文字，最后比较是否为 `Hello World!`。
+6. 测试结束后自动关闭它创建的浏览器，不会关闭你自己打开的浏览器，也不会停止 client 服务。
+
+不需要启动 server 或 PostgreSQL，也不需要修改 client 页面。
+
+## 3. 想慢慢观察：用断点调试
+
+在 `Steps/HelloWorldSteps.cs` 的下面三处按 F9 加断点：
+
+```csharp
+_session.Page.Open();
+_session.Page.WaitUntilReady();
+Assert.That(
+```
+
+在测试资源管理器中右键测试，选择“调试”。用 F10 执行当前语句，用 F5 继续到下一个断点。
+
+- 打开页面后，可以看到与自己浏览器相同的 PDF 页面。
+- 等待结束后，停在 Assert.That 处，浏览器仍保持打开。
+- 查看局部变量 actual 和 expected，它们都应为 `Hello World!`（带感叹号）。
+- 最后按 F5，完成测试并关闭自动化浏览器。
+
+浏览器中的 JavaScript 在 C# 断点暂停时仍可能继续运行。当前页面的 Hello World 文案直接显示，等待不一定会花很长时间；测试没有人为添加固定延时。
+
+## 结构
 
 ![UI 自动化架构](../doc/ui-automation-architecture.png)
 
-图中为当前学习示例；真实项目的相同分层使用 SpecRun 执行测试。
+```text
+Feature：描述打开页面、等待和预期文字
+  → Steps：绑定 Given / When / Then，执行断言
+  → Page Object：封装 URL 导航、定位、显式等待和取文字
+  → Selenium WebDriver：控制 Edge / Chrome
+  → http://localhost:4309：client 的 PDF 页面
+```
 
-## 运行
+Hooks 在测试前创建浏览器，结束后关闭；TestSession 在一个场景内共享 Driver 和 Page Object。NUnit 执行 SpecFlow 生成的测试并比较结果。真实项目的同类分层由 SpecRun 执行。
 
-需要 .NET 8 SDK 或更高版本及 .NET 8 Runtime，安装 Microsoft Edge（默认）或 Chrome。Visual Studio 用户可以直接打开 `HelloWorld.UiTests.csproj`，通过“测试资源管理器”运行。
+等待分两步：document.readyState 为 complete，再确认 #html-message 可见且文字非空。每个显式等待最多 10 秒，每 100ms 轮询；等待就绪不等于断言文字正确，文字比较由 Then 步骤单独完成。
 
-命令行运行：
+## 命令行方式（可选）
+
+需要 .NET 8 Runtime 和 .NET 8 或更新的 SDK，安装 Edge（默认）或 Chrome。
 
 ```powershell
 cd C:\APACLexisPlus\RCBrowse.RCCustomisation\HelloRCBrowse20261209\UIAutoamtion
 dotnet restore
-dotnet build --no-restore
-dotnet test --no-build --logger "console;verbosity=normal"
+dotnet test
 ```
 
-预期有 1 个测试通过。第一次 Selenium Manager 可能需要联网获取与本机浏览器匹配的驱动；这与 NuGet restore 下载 .NET 依赖是两件事。若公司网络阻止驱动下载，可安装匹配的官方驱动并放入 PATH 后重试；不要随机下载未知来源的驱动。
+第一次 Selenium Manager 可能联网下载匹配浏览器的驱动。SpecFlow 3.9 已停止维护，本例用于学习既有项目的 BDD 写法。[NuGet 状态](https://www.nuget.org/packages/SpecFlow.NUnit/3.9.74/)
 
-默认使用 headless Edge：有真实浏览器执行，但不显示窗口。想看到浏览器，先在运行测试的终端设置：
+可选环境变量，仅在需要时设置：
+
+| 变量 | 默认值 | 用途 |
+| --- | --- | --- |
+| UI_BROWSER | edge | 也可使用已安装的 chrome |
+| UI_HEADLESS | 未设置，显示窗口 | true 表示后台运行浏览器 |
+| UI_BASE_URL | http://localhost:4309 | client 改端口时使用 |
+
+Visual Studio 运行不需要设置这些变量。命令行后台执行的例子：
 
 ```powershell
-$env:UI_HEADLESS = 'false'
-dotnet test --no-build --logger "console;verbosity=normal"
+$env:UI_HEADLESS = 'true'
+dotnet test
+Remove-Item Env:UI_HEADLESS
 ```
 
-浏览器完成测试后会自动关闭。Visual Studio 的测试不会读取另一个终端新设置的环境变量；如果从 VS 运行并想看到窗口，可以在 `BrowserHooks.cs` 中临时把 headless 设为 false。
+## 验证断言失败
 
-如果需要改用已安装的 Chrome：
-
-```powershell
-$env:UI_BROWSER = 'chrome'
-dotnet test --no-build
-```
-
-恢复默认设置：
-
-```powershell
-Remove-Item Env:UI_BROWSER -ErrorAction SilentlyContinue
-Remove-Item Env:UI_HEADLESS -ErrorAction SilentlyContinue
-```
-
-## 用例执行顺序
-
-```text
-SpecFlow 读取 Features/HelloWorld.feature
-  → BeforeScenario：创建 Selenium WebDriver 和 Page Object
-  → Given：浏览器打开 TestPage/index.html
-  → When：等待 document.readyState == complete
-          再等待 #hello-message 可见且文字不为空
-  → Then：NUnit 比较实际文字与 "Hello World"
-  → AfterScenario：退出并释放浏览器
-```
-
-页面会在 load 事件后延迟 600ms 才展示 Hello World。这是页面模拟异步内容，并非测试固定等待。测试不使用 Thread.Sleep，而是每 100ms 检查条件，条件满足就继续；每个显式等待最多 10 秒。
-
-`document.readyState == complete` 只表示文档加载阶段完成，并不保证业务异步内容已经显示，所以还要等待目标元素。
-
-## 文件职责
-
-| 文件 | 职责 |
-| --- | --- |
-| `Features/HelloWorld.feature` | Given / When / Then 业务描述和预期文字 |
-| `Steps/HelloWorldSteps.cs` | 步骤绑定，调用 Page Object 并断言 |
-| `PageObjects/HelloWorldPage.cs` | 封装元素定位、打开页面、等待和读取文字 |
-| `Hooks/BrowserHooks.cs` | 测试前启动浏览器，测试后关闭 |
-| `Support/TestSession.cs` | 同一场景的 Hooks 和 Steps 共享浏览器及页面对象 |
-| `TestPage/index.html` | 被测试的最小页面，复制到测试输出目录 |
-
-Page Object 不写业务断言；Steps 不重复写 CSS Selector。SpecFlow 通过场景级构造函数注入共享 TestSession，避免全局静态 Driver。
-
-## 自己做一次失败实验
-
-1. 在 `.feature` 中把预期 `"Hello World"` 改成 `"Hello PostgreSQL"`。
-2. 重新执行 `dotnet test`（这次不要用 `--no-build`，因为 Feature 改了需要重新生成测试代码）。
-3. 等待仍成功，但断言应失败，并显示期望值与实际值。
-4. 改回 `"Hello World"`，再次执行 `dotnet test`，应恢复通过。
-
-还可以临时删除页面的 `message.hidden = false;`，重新构建测试应在元素等待阶段超时，说明“页面加载完”和“目标元素可见”是两个检查。实验后恢复代码。
-
-## 与真实项目的关系
-
-真实项目使用 SpecFlow 2、Selenium 3、SpecRun 和内部 Core 框架。本例使用 SpecFlow 3.9、Selenium 4、NUnit 和 .NET 8，保留 Feature → Steps → Page Object 的结构，省略内部包、账号、环境配置和 CI。
-
-SpecFlow 已停止维护，本例按学习既有项目的目的保留该技术；新的正式项目可另行评估其后继方案。[SpecFlow NuGet 状态](https://www.nuget.org/packages/SpecFlow.NUnit/3.9.74/)
-
-Selenium Manager 用于管理浏览器驱动，不是测试执行器。SpecFlow 生成场景测试，NUnit 执行断言，`dotnet test` 通过测试适配器发现和运行它们。
+把 Feature 中预期的 `Hello World!` 暂时改成 `Hello PostgreSQL`，重新生成并运行测试，应出现文字不匹配错误；改回后重新生成应通过。测试不点击 PDF 导出按钮，也不修改页面输入框或下载文件。
