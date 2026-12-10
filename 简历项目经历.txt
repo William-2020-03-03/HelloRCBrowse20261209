@@ -14,9 +14,24 @@ Architecture  The production application uses Angular micro-frontends. SVG chart
 Tech stack    Angular, TypeScript, RxJS, SVG, Canvas, html2canvas, jsPDF.
 Contribution  Exported HTML, SVG, and charts to PDF.
 
+中文
+RC Browse｜Dashboard / Chart UI 自动化
+项目简介  对 Obligations / Alerts Dashboard 和图表进行 UI 自动化回归测试。
+架构      SpecFlow（BDD）→ C# Steps → Page Object → Selenium WebDriver → 浏览器，由 SpecRun 执行。
+技术栈    C#、.NET Framework、SpecFlow、Selenium WebDriver、SpecRun。
+个人职责  负责 Obligations / Alerts Dashboard 和图表的 UI 自动化用例开发，覆盖数据校验、筛选联动和导航跳转。
+
+English
+RC Browse | Dashboard / Chart UI Automation
+Overview      UI regression testing for Obligations and Alerts dashboards and charts.
+Architecture  SpecFlow (BDD) → C# Steps → Page Objects → Selenium WebDriver → Browser, executed with SpecRun.
+Tech stack    C#, .NET Framework, SpecFlow, Selenium WebDriver, SpecRun.
+Contribution  Developed UI automation cases for Obligations and Alerts dashboards and charts, covering data validation, filter interactions, and navigation.
+
 本仓库说明
 本文件总结真实 RC Browse 项目中的个人贡献；本仓库 client 仅为两条核心导出路径的 Hello World 学习示例，采用原生 JavaScript，并非完整 Angular 生产系统。
 Demo 已包含：SVG 与 HTML 两条导出路径、可编辑文案、中文图片渲染、分阶段计时及导出期间的交互禁用。
 PDF Demo 未包含：生产项目的完整图表体系、导出快照重试、筛选文字渲染分流。
 server 另提供 Dapper、Npgsql、PostgreSQL 批量编辑及乐观锁/悲观锁学习示例；这些练习不作为新增的真实项目工作经历。
+UIAutoamtion 为独立的 SpecFlow + Selenium + NUnit Hello World 学习示例，沿用真实项目的 BDD 和 Page Object 分层。
 未填写未经测量的性能提升比例或业务指标；主导范围、上线情况和量化收益可结合实际经历补充。

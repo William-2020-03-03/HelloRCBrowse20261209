@@ -4,6 +4,12 @@
 
 目录名按本次约定保留为 `UIAutoamtion`。
 
+## 架构图
+
+![UI 自动化架构](../doc/ui-automation-architecture.png)
+
+图中为当前学习示例；真实项目的相同分层使用 SpecRun 执行测试。
+
 ## 运行
 
 需要 .NET 8 SDK 或更高版本及 .NET 8 Runtime，安装 Microsoft Edge（默认）或 Chrome。Visual Studio 用户可以直接打开 `HelloWorld.UiTests.csproj`，通过“测试资源管理器”运行。

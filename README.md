@@ -57,6 +57,10 @@ dotnet test
 
 [UI 自动化结构、运行及失败实验说明](UIAutoamtion/README.md)
 
+![UI 自动化示例架构](doc/ui-automation-architecture.png)
+
+本图描述本仓库的 Hello World 测试结构；真实项目使用 SpecRun，本示例使用 NUnit 执行。
+
 ## PDF 架构图
 
 ![PDF 导出示例架构](doc/architecture.png)
